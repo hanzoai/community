@@ -8,8 +8,8 @@ test:
 site:
   slug: hanzo-community
   dir: out
-  # No build: the gate builds the export, and hanzoai/ci carries the bytes it
-  # tested to the publish job instead of that job installing and building again.
+  # The publish job runs no test gate, so it builds the export itself.
+  build: pnpm install --frozen-lockfile && pnpm build
   on: [main]
 
 # The KMS tenant that holds the Sites plane deploy token.
